@@ -206,7 +206,7 @@ export const amenity = {
         "Marea offers a more intentional way to live by the water, where the architecture and the landscape sit in considered balance.",
       ],
       cta: customise,
-      image: { key: "amenity/contrast", alt: "Amenity detail", label: "Square: amenity detail" },
+      image: { key: "home/sauna", alt: "Stone-lined recovery room with sauna", label: "Square: recovery sauna" },
       imageSide: "right",
     },
     {

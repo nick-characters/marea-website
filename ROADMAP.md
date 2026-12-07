@@ -39,6 +39,7 @@
 | 23 Nov | Brand favicon (M monogram, cream letter and keyline) supplied: `favicon.ico` (16/32/48), `favicon-32.png`, `icon-192.png`, and a 180px `apple-touch-icon.png` on sand (iOS fills transparency with black). Interim SVG removed. |
 | 8 Dec | Primary CTA changed site-wide from the brochure to "Customise your residence", linking to the customiser app (`site.customise` in `src/data/site.ts`): hero, menu, every split CTA and the end-of-page section (form replaced by a button; section id `#customise`). Brochure form, `/api/brochure`, `/brochure` and `/thank-you` kept but unused. Home intro heading "43 Beach Road" → "Shaped by balance". |
 | 8 Dec | Customise section copy: heading "Step inside your home"; intro "Explore options, finishes, and more specific details with our Residence Experience Viewer." Button label unchanged. |
+| 8 Dec | Updated renders swapped in (same subjects, new versions): living, kitchen (home band), Kitchen Two (residences band), bedroom, bathroom, dining, awning/balcony, pool area, pool outlook, rooftop dining, front (amenity closing + Team), rear (home + amenity exterior), recovery sauna. Amenity "Anchored by contrast" now shares `home/sauna` (old duplicate `amenity/contrast` removed). Bedroom render had a 126px black bar on its bottom edge; cropped. Renders 01, 09, 13, 17 not used (no slot given). |
 | 20 Nov | Launch inputs (domain, Resend domain verification, GA4) deferred until design/build sign-off. Work continues on the `staging` preview. |
 
 ## Schedule (to hit Monday)
