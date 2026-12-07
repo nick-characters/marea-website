@@ -8,8 +8,8 @@ export const referralSources = [
 ] as const;
 
 export const brochureCopy = {
-  heading: "Customise your residence",
-  intro: "A collection of generous four-bedroom residences on the water in Batemans Bay.",
+  heading: "Step inside your home",
+  intro: "Explore options, finishes, and more specific details with our Residence Experience Viewer.",
   submit: "Request Brochure",
   consent:
     "By submitting this form, you request contact from Place Co and The Property Collective by email or phone about Marea. Your details will be shared with The Property Collective and stored in its CRM to manage your enquiry. Read our",
