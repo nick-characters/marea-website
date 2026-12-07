@@ -8,7 +8,7 @@ export const referralSources = [
 ] as const;
 
 export const brochureCopy = {
-  heading: "Download Brochure",
+  heading: "Customise your residence",
   intro: "A collection of generous four-bedroom residences on the water in Batemans Bay.",
   submit: "Request Brochure",
   consent:

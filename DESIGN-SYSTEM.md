@@ -68,7 +68,7 @@ Set only through `Section theme=…`. Pages never set backgrounds.
 
 | Element | Rest | Hover | Press |
 |---|---|---|---|
-| Primary button (and the menu's Download Brochure) | powder-300 | powder-200 | powder-400 |
+| Primary button (and the menu's Customise your residence) | powder-300 | powder-200 | powder-400 |
 | Outline button (border) | powder-300 | powder-200 | powder-400 |
 | Submit button, floating Menu button | burgundy-400 | burgundy-300 | burgundy-500 |
 | Inputs and selects | outline transparent | | `brand` outline on focus or when invalid |
@@ -224,8 +224,8 @@ Above 1440 the content stays centred, and backgrounds and imagery stay full-blee
 - **Team page:** all on sand, top to bottom:
   1. **Developer intro (hero):** nav, then a 1/3 + 2/3 grid. The left column has the label, the Place Co logo and the body; the right has a square image.
   2. **Consultants:** a 2px `rule` divider, then three columns (2 on `md`, 1 on mobile). Each column is role label → logo → body, with `gap-10` inside and `gap-20` between columns, matching the developer intro.
-  3. **Brochure `withAgents`:** the Sales Agent column (1/3) beside the form (2/3).
-- **Brochure section:** powder. The `centred` layout is a single narrow column; the `withAgents` layout is used on Team.
+  3. **Customise section `withAgents`:** the Sales Agent column (1/3) beside the customise call to action (2/3).
+- **Customise section** (`BrochureSection`, `#customise`): powder, heading + intro + a full-width `submit`-style button linking to the residence customiser (`site.customise`). The `centred` layout is a single narrow column; the `withAgents` layout is used on Team.
 - **Footer:**
   - burgundy; 4 columns on `lg`, 2 on `sm`, 1 on mobile;
   - a sand hairline, then the disclaimer, the Privacy Policy link and the credit.
@@ -350,7 +350,7 @@ Components opt in with data attributes. Never write one-off tweens.
 |---|---|
 | `primary` | powder-300 fill, brand text, `button` type, 12 / 24px padding, leaf corners |
 | `outline` | 1px powder-300 border, transparent fill, same type and shape |
-| `submit` | burgundy-400 fill, sand text in Hatton `submit` type, full width, 52px tall, leaf-lg corners. Fades to 60% while sending |
+| `submit` | burgundy-400 fill, sand text in Hatton `submit` type, full width, 52px tall, leaf-lg corners. Used for the Customise section call to action |
 | Floating Menu (in `MenuOverlay`) | burgundy-400 fill, sand `label` text, 12 / 20px padding, leaf corners, fixed top right. Appears once the hero nav leaves view |
 
 ### Sections (`src/components/sections`)
@@ -366,7 +366,7 @@ Components opt in with data attributes. Never write one-off tweens.
 | `LocationGuide` (map + POI list) | Location |
 | `DeveloperIntro` | Team (hero) |
 | `Consultants` | Team |
-| `BrochureSection` (`centred` / `withAgents`) | Every page via `PageLayout` (`withAgents` on Team) |
+| `BrochureSection` (`centred` / `withAgents`): the Customise section | Every page via `PageLayout` (`withAgents` on Team) |
 
 ### UI (`src/components/ui`)
 
@@ -381,7 +381,7 @@ Components opt in with data attributes. Never write one-off tweens.
   - the rest of the page is made inert, Esc closes it, focus moves in and is restored on close, and it respects the safe-area inset;
   - it persists across page transitions.
 - **`Footer`:** see Section patterns.
-- **`BrochureForm` + `form/Field`, `Input`, `Select`:**
+- **`BrochureForm` + `form/Field`, `Input`, `Select`** (not currently on any page; kept with `/api/brochure` in case the form returns):
   - fields are a `label` (ink-soft) above a 40px `field` control, `body-sm` ink text and `muted` placeholders;
   - selects use a chevron icon;
   - errors appear in `body-sm` brand below the field (`aria-describedby`);

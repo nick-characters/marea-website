@@ -37,6 +37,7 @@
 | 23 Nov | Content: Amenity "Communal spaces" copy replaced; home amenity "Basement Parking" → "Secure Parking"; Team page gains a 3-column consultants section (Place\\Studio, Steel & Stone, Space Consulting). Consultant logos supplied white-only, recoloured to neutral-900 and optically sized. |
 | 23 Nov | DESIGN-SYSTEM.md rewritten to match the build (tokens, patterns, motion, logos, Team layout, resolved gaps). Removed unused tokens (`aspect-band-tablet`, `aspect-band-mobile`, `aspect-wordmark`, `spacing-field`, `radius-arch`); menu "Download Brochure" now uses the `Button` primitive. |
 | 23 Nov | Brand favicon (M monogram, cream letter and keyline) supplied: `favicon.ico` (16/32/48), `favicon-32.png`, `icon-192.png`, and a 180px `apple-touch-icon.png` on sand (iOS fills transparency with black). Interim SVG removed. |
+| 8 Dec | Primary CTA changed site-wide from the brochure to "Customise your residence", linking to the customiser app (`site.customise` in `src/data/site.ts`): hero, menu, every split CTA and the end-of-page section (form replaced by a button; section id `#customise`). Brochure form, `/api/brochure`, `/brochure` and `/thank-you` kept but unused. Home intro heading "43 Beach Road" → "Shaped by balance". |
 | 20 Nov | Launch inputs (domain, Resend domain verification, GA4) deferred until design/build sign-off. Work continues on the `staging` preview. |
 
 ## Schedule (to hit Monday)

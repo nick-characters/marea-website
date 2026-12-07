@@ -52,7 +52,7 @@ import Text from "@/components/primitives/Text.astro";
       }
     </ul>
     <div class="menu-item flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" style="--i: 5">
-      <Button href="#brochure" data-menu-link class="w-fit">Download Brochure</Button>
+      <Button href={site.customise.href} data-menu-link class="w-fit">{site.customise.label}</Button>
       <Text size="label" class="text-neutral-300">{site.address.short}</Text>
     </div>
   </div>

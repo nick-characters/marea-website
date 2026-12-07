@@ -59,7 +59,7 @@ function startLenis() {
 }
 const raf = (time: number) => lenis?.raf(time * 1000);
 
-/** Unhurried in-page scrolling (e.g. "Download Brochure" → #brochure) on every device. */
+/** Unhurried in-page scrolling (any #anchor link) on every device. */
 export function scrollToTarget(target: string | HTMLElement) {
   const el = typeof target === "string" ? document.querySelector<HTMLElement>(target) : target;
   if (!el) return;

@@ -1,3 +1,4 @@
+import { site } from "@/data/site";
 import type { Media } from "@/lib/media";
 
 export interface Cta {
@@ -18,7 +19,7 @@ export interface Band {
   zoom?: boolean;
 }
 
-const brochure: Cta = { label: "Request Brochure", href: "#brochure" };
+const customise: Cta = site.customise;
 
 /* ---------------- Home ---------------- */
 export const home = {
@@ -57,7 +58,7 @@ export const home = {
   } satisfies Record<string, Band>,
   intro: {
     id: "beach-road",
-    heading: "43 Beach Road",
+    heading: "Shaped by balance",
     body: [
       "Set on the waterfront of Batemans Bay, Marea is a composition of six uniquely crafted residences.",
       "Each four-bedroom, three-bathroom residence begins with a refined palette of natural stone and timber, and from there every interior finish is open to make your own.",
@@ -132,7 +133,7 @@ export const residences = {
         "Timber panelling runs through the joinery, set against a soft, textured finish to walls and ceilings. Natural stone carries through to the kitchen, chosen to sit quietly beside the colour of the water outside.",
         "Lighting and air conditioning run on an integrated smart home system and entry is by digital swipe, so it is as easy to lock up and leave as it is to come back to.",
       ],
-      cta: brochure,
+      cta: customise,
       image: {
         key: "residences/balcony",
         alt: "Curved balcony detail against the sky",
@@ -148,7 +149,7 @@ export const residences = {
         "Natural stone frames the doorway and grained timber panelling lines the adjoining wall, with a pair of wall lights on the timber and a pendant hung over the dining area.",
         "Set between the kitchen and the balcony, it works as easily for a weekday breakfast as it does for a long dinner with friends.",
       ],
-      cta: brochure,
+      cta: customise,
       image: {
         key: "residences/dining",
         alt: "Dining nook with upholstered bench seat",
@@ -164,7 +165,7 @@ export const residences = {
         "Each residence has three bathrooms, every one finished in natural stone and timber joinery. As in every room at Marea, the base palette is a starting point, and the stone and fittings can be changed to suit.",
         "Spaces designed for unhurried time, a rinse after a morning swim or the slow wind-down at the end of a day spent on the water.",
       ],
-      cta: brochure,
+      cta: customise,
       image: {
         key: "residences/bathroom",
         alt: "Bathroom with twin stone basins and freestanding bath",
@@ -204,7 +205,7 @@ export const amenity = {
         "Beyond the residence, a ground-floor pool and wellness space, a rooftop terrace and a boat ramp to the marina bring the bay into everyday life.",
         "Marea offers a more intentional way to live by the water, where the architecture and the landscape sit in considered balance.",
       ],
-      cta: brochure,
+      cta: customise,
       image: { key: "amenity/contrast", alt: "Amenity detail", label: "Square: amenity detail" },
       imageSide: "right",
     },
@@ -215,7 +216,7 @@ export const amenity = {
         "On the ground floor, a dedicated wellness space holds a sauna, cold plunge and private shower space, set apart from the residences above and kept deliberately low-lit and still.",
         "Beside it, the swimming pool looks out across the bay, so a morning swim, a session in the sauna and a cold plunge can all happen before breakfast without leaving the building.",
       ],
-      cta: brochure,
+      cta: customise,
       image: {
         key: "amenity/wellness",
         alt: "Wellness space with sauna and cold plunge",
@@ -230,7 +231,7 @@ export const amenity = {
         "Cook up a feast or just unwind on the panoramic rooftop as sweeping views line the backdrop. Fully equipped with cooking, cleaning, and food preparation facilities, you can host whether there’s a reason or not.",
         "A large communal table and multiple seating arrangements mean this level is not just a nice feature of the property, its a functional extension of your day-to-day movements.",
       ],
-      cta: brochure,
+      cta: customise,
       image: { key: "amenity/communal", alt: "Communal rooftop space", label: "Square: communal space" },
       imageSide: "right",
     },
@@ -270,7 +271,7 @@ export const location = {
         "Batemans Bay sits where the Clyde River meets the Pacific. The river supplies oysters sold at the farm gate and keeps the water calm at the moorings, while the coast to the south extends into quiet beaches backing onto national park.",
         "It’s a town with its own life all year round, quiet enough to hear your own breath, and busy enough to have everything you need when you need it.",
       ],
-      cta: brochure,
+      cta: customise,
       image: {
         key: "location/rest",
         alt: "Glass of wine on a balcony overlooking the water",
@@ -284,7 +285,7 @@ export const location = {
       body: [
         "Batemans Bay is small enough to keep its calm, and large enough to have what you need. Supermarkets and restaurants are within five minutes of the front door, along with a cinema and the everyday shops, so the weekly errands take a morning rather than the day.",
       ],
-      cta: brochure,
+      cta: customise,
       image: {
         key: "location/dining",
         alt: "Wine being poured at a waterfront restaurant",
@@ -298,7 +299,7 @@ export const location = {
       body: [
         "Just moments from Marea, the Catalina Golf Club is part of the rhythm of life in Batemans Bay. Its 27-hole championship course is set among tall native trees, alongside relaxed dining and generous social spaces that extend life well beyond the residence.",
       ],
-      cta: brochure,
+      cta: customise,
       image: { key: "location/golf", alt: "Catalina Golf Club green", label: "Square: golf course" },
       imageSide: "right",
     },
