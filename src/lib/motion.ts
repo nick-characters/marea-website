@@ -236,8 +236,10 @@ function animate(isDesktop: boolean) {
         .timeline({
           scrollTrigger: {
             trigger: el,
-            start: "top top",
+            // A band taller than the screen (whole 4:3 renders) pins centred so the zoom happens mid-frame.
+            start: () => (el.offsetHeight > window.innerHeight ? "center center" : "top top"),
             end: "+=70%",
+            invalidateOnRefresh: true,
             scrub: 0.6,
             pin: true,
             anticipatePin: 1,

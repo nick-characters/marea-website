@@ -17,6 +17,8 @@ export interface Split {
 export interface Band {
   image: Media;
   zoom?: boolean;
+  /** Show the whole image at its own 4:3 ratio (no 80svh cap, no parallax crop). For the building renders. */
+  full?: boolean;
 }
 
 const customise: Cta = site.customise;
@@ -36,6 +38,7 @@ export const home = {
         label: "Full-bleed: building exterior from the water",
       },
       zoom: true,
+      full: true,
     },
     aerial: {
       image: {
@@ -116,8 +119,10 @@ export const home = {
 /* ---------------- Residences ---------------- */
 export const residences = {
   hero: {
-    title: "Residence",
-    tone: "light" as const,
+    title: "Residences",
+    /* Burgundy title: the lower half of the living render is light. Powder nav links over the darker top. */
+    tone: "dark" as const,
+    navTone: "light" as const,
     image: {
       key: "home/living",
       alt: "Open-plan living with views to the bay",
@@ -206,7 +211,11 @@ export const amenity = {
         "Marea offers a more intentional way to live by the water, where the architecture and the landscape sit in considered balance.",
       ],
       cta: customise,
-      image: { key: "home/sauna", alt: "Stone-lined recovery room with sauna", label: "Square: recovery sauna" },
+      image: {
+        key: "home/sauna",
+        alt: "Stone-lined recovery room with sauna",
+        label: "Square: recovery sauna",
+      },
       imageSide: "right",
     },
     {
@@ -247,8 +256,12 @@ export const amenity = {
         alt: "Marea residences from the waterfront",
         label: "Full-bleed: building exterior",
       },
+      full: true,
     },
-    { image: { key: "amenity/closing", alt: "Marea amenity", label: "Full-bleed: closing image" } },
+    {
+      image: { key: "amenity/closing", alt: "Marea from the street", label: "Full-bleed: closing image" },
+      full: true,
+    },
   ] satisfies Band[],
 };
 
@@ -318,6 +331,7 @@ export const location = {
         key: "location/main-street",
         alt: "Batemans Bay main street",
         label: "Full-bleed: main street",
+        position: "bottom",
       },
     },
   ] satisfies Band[],

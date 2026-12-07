@@ -146,6 +146,7 @@
 
   /* Aspect ratios from Figma frames */
   --aspect-band: 1440 / 1024;
+  --aspect-photo: 4 / 3; /* building renders shown whole */
   --aspect-arch: 358 / 652;
   --aspect-map: 1440 / 788;
 

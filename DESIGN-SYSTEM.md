@@ -198,6 +198,7 @@ Above 1440 the content stays centred, and backgrounds and imagery stay full-blee
 | Token | Ratio | Use |
 |---|---|---|
 | `aspect-band` | 1440 / 1024 | Full-bleed image bands at every width, capped by `band-cap` (80svh) |
+| `aspect-photo` | 4 / 3 | Building renders shown whole (`full` bands): no height cap, no parallax overscan (client direction 8 Dec) |
 | `aspect-arch` | 358 / 652 | Home hero arch image |
 | `aspect-map` | 1440 / 788 | Illustrated location map |
 | `aspect-square` | 1 / 1 | Split images, the Team project image, agent photos |
@@ -212,12 +213,12 @@ Above 1440 the content stays centred, and backgrounds and imagery stay full-blee
 - **Page hero:**
   - full-viewport image with the nav at the top and the `display` title at the bottom;
   - `tone` sets a sand title (dark imagery) or a burgundy title (light imagery);
-  - the nav is burgundy on both.
+  - nav links are burgundy by default; `navTone="light"` makes them powder (Residences). The wordmark stays burgundy.
 - **Split feature:**
   - two equal columns from `lg`, with the image side alternating (`imageSide`);
   - text column `px-20 py-15`, image column `py-20` with 40px on the outer edge;
   - below `lg` the image comes first.
-- **Image band:** `aspect-band` + `band-cap`, full-bleed. Bands with `zoom` pin and open from an inset frame on desktop; the rest parallax.
+- **Image band:** `aspect-band` + `band-cap`, full-bleed. Bands with `zoom` pin and open from an inset frame on desktop; the rest parallax. Bands marked `full` (the building renders: Home and Amenity exterior, Amenity closing) show the whole 4:3 image instead: no cap, a mask reveal instead of parallax, and a zoom that pins centred when the band is taller than the screen.
 - **Statement band:** moss, `narrow` container, centred.
 - **Amenity icons:** burgundy, 6 columns on desktop, 3 on `sm`, 2 on mobile.
 - **Location:** full-width map, then the POI list on cream (3 columns on `lg`, 2 on `md`, 1 on mobile).
