@@ -212,9 +212,9 @@ export const amenity = {
       ],
       cta: customise,
       image: {
-        key: "home/sauna",
-        alt: "Stone-lined recovery room with sauna",
-        label: "Square: recovery sauna",
+        key: "amenity/contrast",
+        alt: "Recovery room with a glass-block window and plunge pool",
+        label: "Square: recovery window",
       },
       imageSide: "right",
     },

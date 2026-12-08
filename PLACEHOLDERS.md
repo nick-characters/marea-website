@@ -9,7 +9,6 @@ All supplied imagery, logos and icons are in (20 Nov, from Drive › Marea Beach
 | `home/living` | Home "43 Beach Road" square; Residences hero |
 | `home/aerial-pin` | Home aerial band; Location aerial band |
 | `amenity/closing` | Amenity closing band; Team "Place Co project" square (as briefed) |
-| `home/sauna` | Home "Amenities curated for contrast" square; Amenity "Anchored by contrast" square (8 Dec) |
 | `location/hero` | Location hero; 404 hero |
 
 ## Still outstanding
