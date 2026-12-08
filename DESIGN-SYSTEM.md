@@ -226,7 +226,7 @@ Above 1440 the content stays centred, and backgrounds and imagery stay full-blee
   2. The front of the property (`amenity/closing`), full content width at 4:3 (`aspect-photo`), with a mask reveal.
   3. **Project team:** Developer (Place Co), Architect (Place\Studio), Builder (Insight).
   4. **Sales Agent:** The Property Collective (label, logo, body), then one card per agent (240px square photo, name in `strong`, phone).
-  - Rows 3 and 4 share one grid: three columns from `lg` (`gap-20`), one column below `lg` (`gap-15`), with `gap-15` between blocks. Inside a column: label → 44px logo row → body at `gap-10`. No divider.
+  - Rows 3 and 4 share one grid: three columns from `lg` (`gap-20`), one column below `lg` (`gap-15`), with `gap-15` between blocks. A 2px `rule` divider separates the two rows (60px either side). Inside a column: label → 44px logo row → body at `gap-10`.
 - **Customise section** (`BrochureSection`, `#customise`): powder, the same on every page. Narrow column, centred: heading and intro centred, then the full-width `submit`-style button linking to the residence customiser (`site.customise`). (8 Dec: the Team `withAgents` variant was removed; agents now live on the Team page itself.)
 - **Footer:**
   - burgundy; 4 columns on `lg`, 2 on `sm`, 1 on mobile;

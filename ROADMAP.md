@@ -50,6 +50,7 @@
 | 8 Dec | Team project team: Engineering (Steel & Stone) and Services (Space Consulting) replaced by Builder (Insight Development Group) and Interior Design (Saint Maçon). Copy written from their websites in the same format as the Place\\Studio write-up; logos recoloured to neutral-900. |
 | 8 Dec | Team restructured (`TeamHero` replaces `DeveloperIntro` + `Consultants`): Saint Maçon removed; Place Co moved into the three columns first (Developer, Architect, Builder); front-of-property image now sits under the columns at full content width, 4:3; divider removed. Mobile/tablet: one column with 60px between members. Column label for Place Co is "Developer" (was "Designed and Developed By") to match the others. |
 | 8 Dec | Team: front image moved above the columns; Insight copy now opens "Insight Development Group is…"; Sales Agent moved out of the CTA into a second row on the same three-column grid (agency + two agent cards; dark Property Collective logo added). Customise CTA is now one centred layout on every page (heading and intro centred); `withAgents` variant and the `brochure` layout prop removed (`cta` boolean instead). |
+| 8 Dec | Team: 2px divider added between the project team row and the sales agent row. |
 | 20 Nov | Launch inputs (domain, Resend domain verification, GA4) deferred until design/build sign-off. Work continues on the `staging` preview. |
 
 ## Schedule (to hit Monday)
