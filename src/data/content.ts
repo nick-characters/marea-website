@@ -364,7 +364,7 @@ export const team = {
       role: "Builder",
       logo: "insight",
       body: [
-        "Construction is by Insight Development Group, an Illawarra-based builder with in-house estimating, project and construction management. Known for clear communication and innovative building methods, the team delivers residential and mixed-use projects across Wollongong and the South Coast, built to stand the test of time.",
+        "Insight Development Group is an Illawarra-based builder with in-house estimating, project and construction management. Known for clear communication and innovative building methods, the team delivers residential and mixed-use projects across Wollongong and the South Coast, built to stand the test of time.",
       ],
     },
   ] as const,

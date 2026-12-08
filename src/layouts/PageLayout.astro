@@ -7,16 +7,16 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
-  /** Every designed page ends with the brochure form; Team shows agents beside it; false for utility pages */
-  brochure?: false | "centred" | "withAgents";
+  /** Every designed page ends with the centred Customise call to action; false for utility pages */
+  cta?: boolean;
 }
-const { brochure = "centred", ...seo } = Astro.props;
+const { cta = true, ...seo } = Astro.props;
 ---
 <BaseLayout {...seo}>
   <slot name="hero" />
   <main id="main">
     <slot />
-    {brochure && <BrochureSection layout={brochure} />}
+    {cta && <BrochureSection />}
   </main>
   <Footer />
 </BaseLayout>

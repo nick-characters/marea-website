@@ -223,10 +223,11 @@ Above 1440 the content stays centred, and backgrounds and imagery stay full-blee
 - **Location:** full-width map, then the POI list on cream (3 columns on `lg`, 2 on `md`, 1 on mobile).
 - **Team page** (`TeamHero`, all on sand, top to bottom; 8 Dec):
   1. Nav, then a visually hidden `h1`.
-  2. **Project team:** Developer (Place Co), Architect (Place\Studio), Builder (Insight). Three columns from `lg` with `gap-20`; one column below `lg` with `gap-15`, so each member reads as its own block (inside a column: label → logo → body at `gap-10`). No divider.
-  3. The front of the property (`amenity/closing`), full content width at 4:3 (`aspect-photo`), with a mask reveal.
-  4. **Customise section `withAgents`:** the Sales Agent column (1/3) beside the customise call to action (2/3).
-- **Customise section** (`BrochureSection`, `#customise`): powder, heading + intro + a full-width `submit`-style button linking to the residence customiser (`site.customise`). The `centred` layout is a single narrow column; the `withAgents` layout is used on Team.
+  2. The front of the property (`amenity/closing`), full content width at 4:3 (`aspect-photo`), with a mask reveal.
+  3. **Project team:** Developer (Place Co), Architect (Place\Studio), Builder (Insight).
+  4. **Sales Agent:** The Property Collective (label, logo, body), then one card per agent (240px square photo, name in `strong`, phone).
+  - Rows 3 and 4 share one grid: three columns from `lg` (`gap-20`), one column below `lg` (`gap-15`), with `gap-15` between blocks. Inside a column: label → 44px logo row → body at `gap-10`. No divider.
+- **Customise section** (`BrochureSection`, `#customise`): powder, the same on every page. Narrow column, centred: heading and intro centred, then the full-width `submit`-style button linking to the residence customiser (`site.customise`). (8 Dec: the Team `withAgents` variant was removed; agents now live on the Team page itself.)
 - **Footer:**
   - burgundy; 4 columns on `lg`, 2 on `sm`, 1 on mobile;
   - a sand hairline, then the disclaimer, the Privacy Policy link and the credit.
@@ -259,8 +260,8 @@ Use the `Logo` primitive with supplied PNGs in `src/assets/logos`, trimmed and g
 | `marea-wordmark` | burgundy | light | Nav on inner pages, menu |
 | `marea-primary` | burgundy | cream | Home hero lockup |
 | `placeco` | dark | light | Team project team, footer |
-| `property-collective` | (light artwork only) | light | Footer |
 | `place-studio`, `insight` | neutral-900 | (dark artwork only) | Team project team (architect, builder) |
+| `property-collective` (dark) | neutral-900 | light | Team sales agent row (dark), footer (light) |
 
 - The project-team marks were recoloured to neutral-900 (solid ink, transparent background) so they match on sand.
 - **Sizing:**
@@ -366,7 +367,7 @@ Components opt in with data attributes. Never write one-off tweens.
 | `AmenityIcons` | Home |
 | `LocationGuide` (map + POI list) | Location |
 | `TeamHero` | Team (hero) |
-| `BrochureSection` (`centred` / `withAgents`): the Customise section | Every page via `PageLayout` (`withAgents` on Team) |
+| `BrochureSection`: the Customise section | Every page via `PageLayout` (`cta={false}` on utility pages) |
 
 ### UI (`src/components/ui`)
 
