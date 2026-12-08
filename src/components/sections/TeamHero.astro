@@ -1,0 +1,40 @@
+---
+/** Team page hero: nav, the project team in three columns (developer, architect, builder), then the front of the property. */
+import { team } from "@/data/content";
+import Section from "@/components/primitives/Section.astro";
+import Container from "@/components/primitives/Container.astro";
+import Image from "@/components/primitives/Image.astro";
+import Logo from "@/components/primitives/Logo.astro";
+import Text from "@/components/primitives/Text.astro";
+import Nav from "@/components/ui/Nav.astro";
+
+// Optical sizing: the marks have different proportions, so each gets its own height inside a shared
+// 44px row. They read as equal weight and the paragraphs below start on one line.
+const logoHeight: Record<(typeof team.members)[number]["logo"], string> = {
+  placeco: "h-8",
+  "place-studio": "h-7",
+  insight: "h-7",
+};
+---
+<Section as="header" theme="sand" data-hero="page">
+  <Container class="pt-6 pb-split lg:py-10" innerClass="flex flex-col gap-15">
+    <div data-hero-fade><Nav /></div>
+    <h1 class="sr-only">The Marea project team</h1>
+    <ul class="grid grid-cols-1 gap-15 lg:grid-cols-3 lg:gap-20" data-stagger>
+      {
+        team.members.map((m) => (
+          <li class="flex flex-col items-start gap-10">
+            <Text as="h2" size="label">{m.role}</Text>
+            <div class="flex h-11 w-full items-center">
+              <Logo name={m.logo} fit="height" width={240} class:list={[logoHeight[m.logo], "w-full"]} />
+            </div>
+            <div class="flex flex-col gap-4 text-ink">
+              {m.body.map((p) => <Text>{p}</Text>)}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <Image media={team.image} data-mask sizes="(min-width: 1440px) 1280px, 100vw" class="aspect-photo w-full" />
+  </Container>
+</Section>

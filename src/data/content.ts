@@ -343,35 +343,36 @@ export const location = {
 
 /* ---------------- Team ---------------- */
 export const team = {
-  developer: {
-    label: "Designed and Developed By",
-    body: [
-      "PlaceCo is a vertically-integrated development group shaping projects from concept to delivery.",
-      "Each development is shaped with a focus on quality, durability and long-term performance. Architectural integrity, environmental consideration and commercial discipline are balanced to deliver projects designed to endure and contribute lasting value over time.",
-    ],
-    image: {
-      key: "amenity/closing",
-      alt: "Place Co residential building with timber screens and palms",
-      label: "Square: Place Co project",
+  /** Project team, in order: developer, architect, builder. Logo heights are tuned in TeamHero. */
+  members: [
+    {
+      role: "Developer",
+      logo: "placeco",
+      body: [
+        "PlaceCo is a vertically-integrated development group shaping projects from concept to delivery.",
+        "Each development is shaped with a focus on quality, durability and long-term performance. Architectural integrity, environmental consideration and commercial discipline are balanced to deliver projects designed to endure and contribute lasting value over time.",
+      ],
     },
-  },
-  consultants: [
     {
       role: "Architect",
       logo: "place-studio",
-      body: "Place\\Studio is an award-winning Sydney architectural practice behind residential projects including Mosman Residences and Jacaranda Residences. With in-house interior design and a tailored process from concept through to construction, the studio creates homes that look distinctive, work well every day and hold their value.",
+      body: [
+        "Place\\Studio is an award-winning Sydney architectural practice behind residential projects including Mosman Residences and Jacaranda Residences. With in-house interior design and a tailored process from concept through to construction, the studio creates homes that look distinctive, work well every day and hold their value.",
+      ],
     },
     {
       role: "Builder",
       logo: "insight",
-      body: "Construction is by Insight Development Group, an Illawarra-based builder with in-house estimating, project and construction management. Known for clear communication and innovative building methods, the team delivers residential and mixed-use projects across Wollongong and the South Coast, built to stand the test of time.",
-    },
-    {
-      role: "Interior Design",
-      logo: "saint-macon",
-      body: "Interiors are by Saint Maçon, a Sydney interior design and delivery house specialising in stone. From kitchens and bathrooms to flooring, feature walls and furniture, each piece is designed and crafted to suit its space, giving every residence a functional, one-of-one character.",
+      body: [
+        "Construction is by Insight Development Group, an Illawarra-based builder with in-house estimating, project and construction management. Known for clear communication and innovative building methods, the team delivers residential and mixed-use projects across Wollongong and the South Coast, built to stand the test of time.",
+      ],
     },
   ] as const,
+  image: {
+    key: "amenity/closing",
+    alt: "Marea from the street, with timber screens and palms",
+    label: "Team: front of the property",
+  },
   agency: {
     heading: "Sales Agent",
     body: "The Property Collective is seasoned in the NSW South Coast property market, providing seamless end-to-end buying experience.",

@@ -221,10 +221,11 @@ Above 1440 the content stays centred, and backgrounds and imagery stay full-blee
 - **Statement band:** moss, `narrow` container, centred.
 - **Amenity icons:** burgundy, 6 columns on desktop, 3 on `sm`, 2 on mobile.
 - **Location:** full-width map, then the POI list on cream (3 columns on `lg`, 2 on `md`, 1 on mobile).
-- **Team page:** all on sand, top to bottom:
-  1. **Developer intro (hero):** nav, then a 1/3 + 2/3 grid. The left column has the label, the Place Co logo and the body; the right has a square image.
-  2. **Project team** (`Consultants`): Architect, Builder, Interior Design. A 2px `rule` divider, then three columns (2 on `md`, 1 on mobile). Each column is role label → logo → body, with `gap-10` inside and `gap-20` between columns, matching the developer intro.
-  3. **Customise section `withAgents`:** the Sales Agent column (1/3) beside the customise call to action (2/3).
+- **Team page** (`TeamHero`, all on sand, top to bottom; 8 Dec):
+  1. Nav, then a visually hidden `h1`.
+  2. **Project team:** Developer (Place Co), Architect (Place\Studio), Builder (Insight). Three columns from `lg` with `gap-20`; one column below `lg` with `gap-15`, so each member reads as its own block (inside a column: label → logo → body at `gap-10`). No divider.
+  3. The front of the property (`amenity/closing`), full content width at 4:3 (`aspect-photo`), with a mask reveal.
+  4. **Customise section `withAgents`:** the Sales Agent column (1/3) beside the customise call to action (2/3).
 - **Customise section** (`BrochureSection`, `#customise`): powder, heading + intro + a full-width `submit`-style button linking to the residence customiser (`site.customise`). The `centred` layout is a single narrow column; the `withAgents` layout is used on Team.
 - **Footer:**
   - burgundy; 4 columns on `lg`, 2 on `sm`, 1 on mobile;
@@ -257,15 +258,15 @@ Use the `Logo` primitive with supplied PNGs in `src/assets/logos`, trimmed and g
 |---|---|---|---|
 | `marea-wordmark` | burgundy | light | Nav on inner pages, menu |
 | `marea-primary` | burgundy | cream | Home hero lockup |
-| `placeco` | dark | light | Team intro, footer |
+| `placeco` | dark | light | Team project team, footer |
 | `property-collective` | (light artwork only) | light | Footer |
-| `place-studio`, `insight`, `saint-macon` | neutral-900 | (dark artwork only) | Team project team (architect, builder, interior design) |
+| `place-studio`, `insight` | neutral-900 | (dark artwork only) | Team project team (architect, builder) |
 
 - The project-team marks were recoloured to neutral-900 (solid ink, transparent background) so they match on sand.
 - **Sizing:**
   - `fit="width"` (default): the caller sets the width and the height follows.
   - `fit="height"`: the logo fits a fixed-height box and aligns left. Use it to align a row of different marks.
-- **Optical sizing:** in a row of mixed marks, each logo gets its own height inside a shared row height, so they look equally weighted and the content below starts on one line. Project team uses a 44px row: Place\Studio 28px, Insight 28px, Saint Maçon 44px.
+- **Optical sizing:** in a row of mixed marks, each logo gets its own height inside a shared row height, so they look equally weighted and the content below starts on one line. Project team uses a 44px row: Place Co 32px, Place\Studio 28px, Insight 28px.
 
 ### Icons
 
@@ -364,8 +365,7 @@ Components opt in with data attributes. Never write one-off tweens.
 | `StatementBand` | Home |
 | `AmenityIcons` | Home |
 | `LocationGuide` (map + POI list) | Location |
-| `DeveloperIntro` | Team (hero) |
-| `Consultants` | Team |
+| `TeamHero` | Team (hero) |
 | `BrochureSection` (`centred` / `withAgents`): the Customise section | Every page via `PageLayout` (`withAgents` on Team) |
 
 ### UI (`src/components/ui`)
