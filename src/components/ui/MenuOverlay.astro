@@ -102,14 +102,15 @@ import MenuButton from "@/components/ui/MenuButton.astro";
     document.addEventListener("astro:after-swap", () => close(false));
   }
 
-  // Floating menu button appears once the in-hero nav has scrolled away.
+  // Subpages: the fixed Menu pill is the nav's menu button, so it is always shown.
+  // Home: it appears once the in-hero nav (links / text Menu button) has scrolled away.
   let observer: IntersectionObserver | undefined;
   function watchNav() {
     observer?.disconnect();
     const float = document.querySelector<HTMLElement>("[data-menu-float]");
     const nav = document.querySelector("[data-nav]");
     if (!float) return;
-    if (!nav) return void (float.dataset.show = "true");
+    if (!nav || nav.getAttribute("data-nav") !== "home") return void (float.dataset.show = "true");
     float.dataset.show = "false";
     observer = new IntersectionObserver(([entry]) => {
       float.dataset.show = String(!entry.isIntersecting);

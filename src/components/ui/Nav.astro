@@ -3,11 +3,11 @@ import { site } from "@/data/site";
 import Link from "@/components/primitives/Link.astro";
 import Logo from "@/components/primitives/Logo.astro";
 import Icon from "@/components/primitives/Icon.astro";
-import MenuButton from "@/components/ui/MenuButton.astro";
 
 interface Props {
   /** home: links right (Menu button below lg), no logo (wordmark sits in the hero).
-   *  default (subpages): wordmark left, Menu pill right, at every size. */
+   *  default (subpages): wordmark left. The Menu pill is the single fixed MenuButton in MenuOverlay,
+   *  which sits on the right of this row and stays put while the page scrolls. */
   layout?: "home" | "default";
   /** light: powder text (on burgundy). dark: burgundy text (on sand or light imagery). */
   tone?: "light" | "dark";
@@ -19,8 +19,13 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 <nav
   aria-label="Primary"
-  data-nav
-  class:list={["relative flex w-full items-center justify-between gap-8", tone === "light" ? "text-powder" : "text-brand"]}
+  data-nav={layout}
+  class:list={[
+    "relative flex w-full items-center justify-between gap-8",
+    // Subpages: row is the Menu pill's height (44px) so the wordmark centres on the fixed pill.
+    layout === "default" && "min-h-11",
+    tone === "light" ? "text-powder" : "text-brand",
+  ]}
 >
   {
     layout === "home" ? (
@@ -49,7 +54,6 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
         <a href="/" class="block w-28 lg:w-logo-sm" aria-label="Marea home">
           <Logo name="marea-wordmark" tone={logoTone} width={129} priority />
         </a>
-        <MenuButton />
       </>
     )
   }

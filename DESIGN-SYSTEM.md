@@ -351,7 +351,7 @@ Components opt in with data attributes. Never write one-off tweens.
 | `primary` | powder-300 fill, brand text, `button` type, 12 / 24px padding, leaf corners |
 | `outline` | 1px powder-300 border, transparent fill, same type and shape |
 | `submit` | burgundy-400 fill, sand text in Hatton `submit` type, full width, 52px tall, leaf-lg corners. Used for the Customise section call to action |
-| `MenuButton` (subpage nav + floating) | burgundy-400 fill, sand `label` text, 16 / 24px padding, leaf corners. The floating copy is fixed at the nav's position and appears once the nav leaves view |
+| `MenuButton` | burgundy-400 fill, sand `label` text, 16 / 24px padding, leaf corners. A single fixed button: always visible on subpages; on Home it appears once the hero nav leaves view |
 
 ### Sections (`src/components/sections`)
 
@@ -372,8 +372,10 @@ Components opt in with data attributes. Never write one-off tweens.
 
 - **`Nav`:**
   - `layout="home"`: links on the right (powder, `tone="light"`) and no logo, because the lockup is in the hero. Below `lg` the links collapse to a text Menu button.
-  - `layout="default"` (every subpage, every size): wordmark on the left, the Menu pill on the right. No link row. Both sit on the content edge, so the left and right margins match (gutter, or the centred 1280 column on wide screens). (8 Dec)
-- **`MenuButton`:** the burgundy Menu pill (16 / 24px padding, leaf corners, sand `label` text). Used in the subpage nav and as the floating button, which appears once the nav scrolls away and sits in exactly the same spot (`top-6`/`lg:top-10`, `right-frame`).
+  - `layout="default"` (every subpage, every size): wordmark on the left, no link row. The row is 44px tall (`min-h-11`) so the wordmark centres on the Menu pill. (8 Dec)
+- **`MenuButton`:** the burgundy Menu pill (16 / 24px padding, leaf corners, sand `label` text). There is one per page, fixed in `MenuOverlay` (`top-6`/`lg:top-10`, `right-frame`, which lines it up with the content edge so its margin matches the wordmark's).
+  - Subpages: always shown, and it stays put while the page scrolls.
+  - Home: hidden while the hero nav is in view, then fades in.
 - **`MenuOverlay`:**
   - a full-screen burgundy panel: wordmark, close button, `title`-size links, a primary Download Brochure button and the address;
   - a fixed overlay with a transform slide (not `<dialog>`), so it works reliably on iOS;
