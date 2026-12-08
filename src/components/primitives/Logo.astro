@@ -13,8 +13,8 @@ type Name =
   | "placeco"
   | "property-collective"
   | "place-studio"
-  | "steel-stone"
-  | "space-consulting";
+  | "insight"
+  | "saint-macon";
 interface Props {
   name: Name;
   tone?: "dark" | "light";
@@ -36,8 +36,8 @@ const variant: Record<Name, Record<"dark" | "light", string>> = {
   "property-collective": { dark: "property-collective-light", light: "property-collective-light" },
   // Consultant logos were supplied white-only; recoloured to neutral-900 for light backgrounds.
   "place-studio": { dark: "place-studio-dark", light: "place-studio-dark" },
-  "steel-stone": { dark: "steel-stone-dark", light: "steel-stone-dark" },
-  "space-consulting": { dark: "space-consulting-dark", light: "space-consulting-dark" },
+  insight: { dark: "insight-dark", light: "insight-dark" },
+  "saint-macon": { dark: "saint-macon-dark", light: "saint-macon-dark" },
 };
 const names: Record<Name, string> = {
   "marea-wordmark": "Marea",
@@ -45,8 +45,8 @@ const names: Record<Name, string> = {
   placeco: "Place Co",
   "property-collective": "The Property Collective",
   "place-studio": "Place Studio",
-  "steel-stone": "Steel & Stone",
-  "space-consulting": "Space Consulting",
+  insight: "Insight Development Group",
+  "saint-macon": "Saint Maçon",
 };
 const src = files[`/src/assets/logos/${variant[name][tone]}.png`]?.default;
 const widths = [width, width * 2].filter((w) => !src || w <= src.width);

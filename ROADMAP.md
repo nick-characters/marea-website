@@ -47,6 +47,7 @@
 | 8 Dec | Amenity "Anchored by contrast" square now uses render 09 Recovery Window (`amenity/contrast`); Home "Amenities curated for contrast" keeps the Recovery Sauna render. |
 | 8 Dec | Subpage nav (all sizes): wordmark left, burgundy Menu pill right, link row removed; pill padding +4px (16/24). Floating pill now sits exactly where the nav pill was (`right-frame` utility lines it up with the content edge). Home nav unchanged. Residences `navTone` (powder links) removed as there are no links on subpages now. |
 | 8 Dec | Subpage Menu pill is now a single fixed element (no separate in-nav copy, so no jump on scroll); nav row 44px so the wordmark centres on it. |
+| 8 Dec | Team project team: Engineering (Steel & Stone) and Services (Space Consulting) replaced by Builder (Insight Development Group) and Interior Design (Saint Maçon). Copy written from their websites in the same format as the Place\\Studio write-up; logos recoloured to neutral-900. |
 | 20 Nov | Launch inputs (domain, Resend domain verification, GA4) deferred until design/build sign-off. Work continues on the `staging` preview. |
 
 ## Schedule (to hit Monday)

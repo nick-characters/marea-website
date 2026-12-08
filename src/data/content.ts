@@ -362,14 +362,14 @@ export const team = {
       body: "Place\\Studio is an award-winning Sydney architectural practice behind residential projects including Mosman Residences and Jacaranda Residences. With in-house interior design and a tailored process from concept through to construction, the studio creates homes that look distinctive, work well every day and hold their value.",
     },
     {
-      role: "Engineering",
-      logo: "steel-stone",
-      body: "Structural engineering is by Steel & Stone, a respected Sydney firm with decades of experience across residential, commercial and industrial projects. Its tailored structural solutions focus on safety, compliance and long-term performance, giving residents a home built to last.",
+      role: "Builder",
+      logo: "insight",
+      body: "Construction is by Insight Development Group, an Illawarra-based builder with in-house estimating, project and construction management. Known for clear communication and innovative building methods, the team delivers residential and mixed-use projects across Wollongong and the South Coast, built to stand the test of time.",
     },
     {
-      role: "Services",
-      logo: "space-consulting",
-      body: "Building services engineering is by Space Consulting, a Sydney firm whose senior team brings more than 40 years of combined experience. Their engineers coordinate the mechanical, electrical, hydraulic, fire and sustainability systems so these services stay discreet, efficient and comfortable.",
+      role: "Interior Design",
+      logo: "saint-macon",
+      body: "Interiors are by Saint Maçon, a Sydney interior design and delivery house specialising in stone. From kitchens and bathrooms to flooring, feature walls and furniture, each piece is designed and crafted to suit its space, giving every residence a functional, one-of-one character.",
     },
   ] as const,
   agency: {

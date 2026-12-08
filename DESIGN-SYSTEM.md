@@ -223,7 +223,7 @@ Above 1440 the content stays centred, and backgrounds and imagery stay full-blee
 - **Location:** full-width map, then the POI list on cream (3 columns on `lg`, 2 on `md`, 1 on mobile).
 - **Team page:** all on sand, top to bottom:
   1. **Developer intro (hero):** nav, then a 1/3 + 2/3 grid. The left column has the label, the Place Co logo and the body; the right has a square image.
-  2. **Consultants:** a 2px `rule` divider, then three columns (2 on `md`, 1 on mobile). Each column is role label → logo → body, with `gap-10` inside and `gap-20` between columns, matching the developer intro.
+  2. **Project team** (`Consultants`): Architect, Builder, Interior Design. A 2px `rule` divider, then three columns (2 on `md`, 1 on mobile). Each column is role label → logo → body, with `gap-10` inside and `gap-20` between columns, matching the developer intro.
   3. **Customise section `withAgents`:** the Sales Agent column (1/3) beside the customise call to action (2/3).
 - **Customise section** (`BrochureSection`, `#customise`): powder, heading + intro + a full-width `submit`-style button linking to the residence customiser (`site.customise`). The `centred` layout is a single narrow column; the `withAgents` layout is used on Team.
 - **Footer:**
@@ -259,13 +259,13 @@ Use the `Logo` primitive with supplied PNGs in `src/assets/logos`, trimmed and g
 | `marea-primary` | burgundy | cream | Home hero lockup |
 | `placeco` | dark | light | Team intro, footer |
 | `property-collective` | (light artwork only) | light | Footer |
-| `place-studio`, `steel-stone`, `space-consulting` | neutral-900 | (dark artwork only) | Team consultants |
+| `place-studio`, `insight`, `saint-macon` | neutral-900 | (dark artwork only) | Team project team (architect, builder, interior design) |
 
-- The consultant marks were supplied white-only, so they were recoloured to neutral-900 for the sand background.
+- The project-team marks were recoloured to neutral-900 (solid ink, transparent background) so they match on sand.
 - **Sizing:**
   - `fit="width"` (default): the caller sets the width and the height follows.
   - `fit="height"`: the logo fits a fixed-height box and aligns left. Use it to align a row of different marks.
-- **Optical sizing:** in a row of mixed marks, each logo gets its own height inside a shared row height, so they look equally weighted and the content below starts on one line. Consultants use a 44px row: Place\Studio 28px, Steel & Stone 44px, Space Consulting 32px.
+- **Optical sizing:** in a row of mixed marks, each logo gets its own height inside a shared row height, so they look equally weighted and the content below starts on one line. Project team uses a 44px row: Place\Studio 28px, Insight 28px, Saint Maçon 44px.
 
 ### Icons
 
