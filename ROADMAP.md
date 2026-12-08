@@ -43,6 +43,7 @@
 | 8 Dec | Building renders (Home exterior, Amenity exterior, Amenity closing) shown whole at 4:3 (`full` bands, new `--aspect-photo` token), overriding the 80svh cap for those bands. Residences: title "Residences", burgundy title (light lower half of the render), powder nav links (`navTone`). Location main-street band focused on the bottom of the frame. |
 | 8 Dec | Residences title back to cream (sand). Page-hero titles (Residences, Amenity, Location, 404) now parallax with their background image instead of drifting the opposite way. |
 | 8 Dec | Full-bleed image bands now fill the screen (`min-h-svh`) at every size, replacing the 1440/1024 ratio + 80svh cap (tokens `--aspect-band`, `--band-max-height`, `band-cap` removed). Building renders (`full` bands) stay whole at 4:3. |
+| 8 Dec | Residences first split heading "Four Bedrooms. Three Bathrooms. Six Residences." → "Drawn towards the ocean". |
 | 20 Nov | Launch inputs (domain, Resend domain verification, GA4) deferred until design/build sign-off. Work continues on the `staging` preview. |
 
 ## Schedule (to hit Monday)

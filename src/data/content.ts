@@ -132,7 +132,7 @@ export const residences = {
   splits: [
     {
       id: "four-bedrooms",
-      heading: ["Four Bedrooms.", "Three Bathrooms.", "Six Residences."],
+      heading: "Drawn towards the ocean",
       body: [
         "Living and dining open as one space toward the water, with wide glazing that frames the bay from the moment you step inside. The horizon stays in view from the kitchen bench to the sofa.",
         "Timber panelling runs through the joinery, set against a soft, textured finish to walls and ceilings. Natural stone carries through to the kitchen, chosen to sit quietly beside the colour of the water outside.",
