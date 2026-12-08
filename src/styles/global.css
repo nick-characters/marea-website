@@ -218,6 +218,10 @@
 /* ------------------------------------------------------------------
    System utilities
 ------------------------------------------------------------------ */
+/* Right offset that lines a fixed element up with the content edge (gutter, or the centred 1280 column on wide screens) */
+@utility right-frame {
+  right: max(var(--spacing-gutter), calc((100vw - var(--container-content)) / 2));
+}
 @utility pt-safe {
   padding-top: max(--spacing(10), env(safe-area-inset-top));
 }

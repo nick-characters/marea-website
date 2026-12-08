@@ -120,9 +120,8 @@ export const home = {
 export const residences = {
   hero: {
     title: "Residences",
-    /* Cream title; powder nav links. */
+    /* Cream title over the darker render. */
     tone: "light" as const,
-    navTone: "light" as const,
     image: {
       key: "home/living",
       alt: "Open-plan living with views to the bay",

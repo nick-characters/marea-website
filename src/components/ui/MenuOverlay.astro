@@ -11,18 +11,13 @@ import Icon from "@/components/primitives/Icon.astro";
 import Button from "@/components/primitives/Button.astro";
 import Logo from "@/components/primitives/Logo.astro";
 import Text from "@/components/primitives/Text.astro";
+import MenuButton from "@/components/ui/MenuButton.astro";
 ---
-<button
-  type="button"
-  data-menu-open
+<MenuButton
   data-menu-float
-  aria-controls="site-menu"
-  aria-expanded="false"
   transition:persist="menu-float"
-  class="pointer-events-none fixed top-4 right-4 z-nav flex -translate-y-4 items-center gap-3 rounded-tl-leaf rounded-br-leaf bg-burgundy-400 px-5 py-3 text-label text-sand uppercase opacity-0 transition duration-base ease-tide hover:bg-burgundy-300 active:bg-burgundy-500 data-[show=true]:pointer-events-auto data-[show=true]:translate-y-0 data-[show=true]:opacity-100 lg:top-6 lg:right-6"
->
-  Menu <Icon name="menu" />
-</button>
+  class="pointer-events-none fixed top-6 right-frame z-nav -translate-y-4 opacity-0 transition duration-base ease-tide data-[show=true]:pointer-events-auto data-[show=true]:translate-y-0 data-[show=true]:opacity-100 lg:top-10"
+/>
 <div
   id="site-menu"
   data-menu

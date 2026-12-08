@@ -70,7 +70,7 @@ Set only through `Section theme=…`. Pages never set backgrounds.
 |---|---|---|---|
 | Primary button (and the menu's Customise your residence) | powder-300 | powder-200 | powder-400 |
 | Outline button (border) | powder-300 | powder-200 | powder-400 |
-| Submit button, floating Menu button | burgundy-400 | burgundy-300 | burgundy-500 |
+| Submit button, Menu pill | burgundy-400 | burgundy-300 | burgundy-500 |
 | Inputs and selects | outline transparent | | `brand` outline on focus or when invalid |
 | Links | | underline toggles (`inline`, `plain`) or a growing underline (`nav`) | |
 | Focus (global) | | | 2px `currentColor` outline, 3px offset |
@@ -212,7 +212,7 @@ Above 1440 the content stays centred, and backgrounds and imagery stay full-blee
 - **Page hero:**
   - full-viewport image with the nav at the top and the `display` title at the bottom;
   - `tone` sets a sand title (dark imagery) or a burgundy title (light imagery);
-  - nav links are burgundy by default; `navTone="light"` makes them powder (Residences). The wordmark stays burgundy.
+  - the nav is the burgundy wordmark (left) and the Menu pill (right), as on every subpage.
 - **Split feature:**
   - two equal columns from `lg`, with the image side alternating (`imageSide`);
   - text column `px-20 py-15`, image column `py-20` with 40px on the outer edge;
@@ -351,7 +351,7 @@ Components opt in with data attributes. Never write one-off tweens.
 | `primary` | powder-300 fill, brand text, `button` type, 12 / 24px padding, leaf corners |
 | `outline` | 1px powder-300 border, transparent fill, same type and shape |
 | `submit` | burgundy-400 fill, sand text in Hatton `submit` type, full width, 52px tall, leaf-lg corners. Used for the Customise section call to action |
-| Floating Menu (in `MenuOverlay`) | burgundy-400 fill, sand `label` text, 12 / 20px padding, leaf corners, fixed top right. Appears once the hero nav leaves view |
+| `MenuButton` (subpage nav + floating) | burgundy-400 fill, sand `label` text, 16 / 24px padding, leaf corners. The floating copy is fixed at the nav's position and appears once the nav leaves view |
 
 ### Sections (`src/components/sections`)
 
@@ -371,10 +371,9 @@ Components opt in with data attributes. Never write one-off tweens.
 ### UI (`src/components/ui`)
 
 - **`Nav`:**
-  - `layout="home"`: links on the right and no logo, because the lockup is in the hero.
-  - `layout="default"`: links on the left, wordmark on the right.
-  - `tone="light"` (powder, on burgundy) or `tone="dark"` (burgundy, on sand or imagery).
-  - Below `lg` the links collapse to a Menu button.
+  - `layout="home"`: links on the right (powder, `tone="light"`) and no logo, because the lockup is in the hero. Below `lg` the links collapse to a text Menu button.
+  - `layout="default"` (every subpage, every size): wordmark on the left, the Menu pill on the right. No link row. Both sit on the content edge, so the left and right margins match (gutter, or the centred 1280 column on wide screens). (8 Dec)
+- **`MenuButton`:** the burgundy Menu pill (16 / 24px padding, leaf corners, sand `label` text). Used in the subpage nav and as the floating button, which appears once the nav scrolls away and sits in exactly the same spot (`top-6`/`lg:top-10`, `right-frame`).
 - **`MenuOverlay`:**
   - a full-screen burgundy panel: wordmark, close button, `title`-size links, a primary Download Brochure button and the address;
   - a fixed overlay with a transform slide (not `<dialog>`), so it works reliably on iOS;
