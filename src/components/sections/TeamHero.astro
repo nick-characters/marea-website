@@ -39,7 +39,7 @@ const logoRow = "flex h-11 w-full items-center";
           <li class={column}>
             <Text as="h2" size="label">{m.role}</Text>
             <div class={logoRow}>
-              <Logo name={m.logo} fit="height" width={240} class:list={[logoHeight[m.logo], "w-full"]} />
+              <Logo name={m.logo} href={site.partners[m.logo]} fit="height" width={240} class:list={[logoHeight[m.logo], "w-full"]} />
             </div>
             <div class="flex flex-col gap-4 text-ink">
               {m.body.map((p) => <Text>{p}</Text>)}
@@ -55,7 +55,7 @@ const logoRow = "flex h-11 w-full items-center";
       <li class={column}>
         <Text as="h2" size="label">{team.agency.heading}</Text>
         <div class={logoRow}>
-          <Logo name="property-collective" tone="dark" fit="height" width={240} class:list={[logoHeight["property-collective"], "w-full"]} />
+          <Logo name="property-collective" href={site.partners["property-collective"]} tone="dark" fit="height" width={240} class:list={[logoHeight["property-collective"], "w-full"]} />
         </div>
         <Text class="text-ink">{team.agency.body}</Text>
       </li>

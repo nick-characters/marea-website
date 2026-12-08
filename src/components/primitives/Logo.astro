@@ -24,8 +24,10 @@ interface Props {
   label?: string;
   /** "width" (default): artwork fills the box width. "height": artwork fits a fixed-height box (for aligning mixed logos). */
   fit?: "width" | "height";
+  /** External site to link the logo to (opens in a new tab). */
+  href?: string;
 }
-const { name, tone = "dark", width = 240, priority = false, class: cls, label, fit = "width" } = Astro.props;
+const { name, tone = "dark", width = 240, priority = false, class: cls, label, fit = "width", href } = Astro.props;
 
 const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/logos/*.png", { eager: true });
 const variant: Record<Name, Record<"dark" | "light", string>> = {
@@ -51,14 +53,35 @@ const widths = [width, width * 2].filter((w) => !src || w <= src.width);
 {
   src ? (
     <span class:list={["block", cls]}>
-      <Image
-        src={src}
-        alt={label ?? names[name]}
-        widths={widths.length ? widths : [src.width]}
-        sizes={`${width}px`}
-        loading={priority ? "eager" : "lazy"}
-        class:list={["block object-contain", fit === "height" ? "h-full w-auto max-w-full object-left" : "h-auto w-full"]}
-      />
+      {href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class:list={[
+            "transition-opacity duration-fast hover:opacity-70",
+            fit === "height" ? "inline-block h-full max-w-full" : "block w-full",
+          ]}
+        >
+          <Image
+            src={src}
+            alt={`${label ?? names[name]} (opens in a new tab)`}
+            widths={widths.length ? widths : [src.width]}
+            sizes={`${width}px`}
+            loading={priority ? "eager" : "lazy"}
+            class:list={["block object-contain", fit === "height" ? "h-full w-auto max-w-full object-left" : "h-auto w-full"]}
+          />
+        </a>
+      ) : (
+        <Image
+          src={src}
+          alt={label ?? names[name]}
+          widths={widths.length ? widths : [src.width]}
+          sizes={`${width}px`}
+          loading={priority ? "eager" : "lazy"}
+          class:list={["block object-contain", fit === "height" ? "h-full w-auto max-w-full object-left" : "h-auto w-full"]}
+        />
+      )}
     </span>
   ) : (
     <span role="img" aria-label={label ?? names[name]} class:list={["font-display text-headline uppercase", cls]}>

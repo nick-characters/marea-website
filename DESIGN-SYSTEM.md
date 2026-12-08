@@ -267,6 +267,7 @@ Use the `Logo` primitive with supplied PNGs in `src/assets/logos`, trimmed and g
 - **Sizing:**
   - `fit="width"` (default): the caller sets the width and the height follows.
   - `fit="height"`: the logo fits a fixed-height box and aligns left. Use it to align a row of different marks.
+- **Partner links:** every partner logo (Place Co, Place\Studio, Insight, The Property Collective; Team page and footer) links to the partner's site via `site.partners`, opening in a new tab. The link hugs the artwork.
 - **Optical sizing:** in a row of mixed marks, each logo gets its own height inside a shared row height, so they look equally weighted and the content below starts on one line. Project team uses a 44px row: Place Co 32px, Place\Studio 28px, Insight 28px.
 
 ### Icons
@@ -342,7 +343,7 @@ Components opt in with data attributes. Never write one-off tweens.
 | `Button` | `variant`: `primary` / `outline` / `submit`, `href` | Renders `<a>` when `href` is set |
 | `Link` | `variant`: `nav` / `inline` / `plain`, `current` | External links open in a new tab with `rel="noopener"` |
 | `Image` | `media` (`key`, `alt`, `label`, `position`), `sizes`, `priority` | See Images |
-| `Logo` | `name`, `tone`, `width`, `fit`, `priority` | See Logos |
+| `Logo` | `name`, `tone`, `width`, `fit`, `priority`, `href` | See Logos. `href` links the mark to an external site (new tab, fades to 70% on hover) |
 | `Icon` | `name` | Uses `currentColor` |
 | `Placeholder` | `label`, `tone` | Fallback for missing images |
 

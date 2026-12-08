@@ -42,6 +42,13 @@ export const site = {
     },
   ],
   primaryPhone: "0498 441 335",
+  /** Partner websites: every partner logo links here (new tab). */
+  partners: {
+    placeco: "https://placeco.com.au/",
+    "place-studio": "https://placestudio.com.au/",
+    insight: "https://insightdevelopmentgroup.com.au/",
+    "property-collective": "https://www.thepropertycollective.com.au/",
+  },
   credit: { text: "Made by a bunch of", linkText: "characters", href: "https://characters.agency" },
   disclaimer:
     "Images are artist's impressions for illustrative purposes only. Plans, finishes and specifications are indicative and subject to change without notice. Purchasers should rely on their own enquiries and the contract for sale.",
