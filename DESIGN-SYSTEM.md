@@ -311,7 +311,7 @@ Components opt in with data attributes. Never write one-off tweens.
    - the lockup wipes in left to right (tide);
    - the arch image rises and fades in;
    - the nav, button and meta row fade in, staggered.
-2. **Page hero:** the background settles from a slight scale while the `display` title rises letter by letter. On scroll, the title and image drift.
+2. **Page hero:** the background settles from a slight scale while the `display` title rises letter by letter. On scroll, the title and image parallax together (same distance), so the title stays fixed to its place on the image.
 3. **Splits:** the image mask wipes, the heading lines rise, then the body and button.
 4. **Image bands:** the pinned zoom on chosen bands (desktop); parallax on the rest.
 5. **Statement band:** words brighten as you scroll.

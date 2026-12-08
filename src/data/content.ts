@@ -120,8 +120,8 @@ export const home = {
 export const residences = {
   hero: {
     title: "Residences",
-    /* Burgundy title: the lower half of the living render is light. Powder nav links over the darker top. */
-    tone: "dark" as const,
+    /* Cream title; powder nav links. */
+    tone: "light" as const,
     navTone: "light" as const,
     image: {
       key: "home/living",

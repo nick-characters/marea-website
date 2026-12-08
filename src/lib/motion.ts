@@ -144,11 +144,18 @@ function animate(isDesktop: boolean) {
       tl.from(split.chars, { yPercent: 110, duration: slow, stagger: 0.05 }, 0.3);
     }
     tl.fromTo(q("[data-hero-fade]", pageHero), { opacity: 0 }, { opacity: 1, duration: base }, 0.6);
-    // Title drifts up and fades as the hero scrolls away
+    // Title and image parallax together: both lag the scroll by the same distance, so the title stays
+    // fixed to its place on the image as the hero scrolls away.
     gsap.to(q("[data-hero-title], [data-hero-bg]", pageHero), {
-      yPercent: (i) => (i === 0 ? -30 : 12),
+      y: () => pageHero.offsetHeight * 0.3,
       ease: "none",
-      scrollTrigger: { trigger: pageHero, start: "top top", end: "bottom top", scrub: true },
+      scrollTrigger: {
+        trigger: pageHero,
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
     });
   }
 
