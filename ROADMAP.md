@@ -42,6 +42,7 @@
 | 8 Dec | Updated renders swapped in (same subjects, new versions): living, kitchen (home band), Kitchen Two (residences band), bedroom, bathroom, dining, awning/balcony, pool area, pool outlook, rooftop dining, front (amenity closing + Team), rear (home + amenity exterior), recovery sauna. Amenity "Anchored by contrast" now shares `home/sauna` (old duplicate `amenity/contrast` removed). Bedroom render had a 126px black bar on its bottom edge; cropped. Renders 01, 09, 13, 17 not used (no slot given). |
 | 8 Dec | Building renders (Home exterior, Amenity exterior, Amenity closing) shown whole at 4:3 (`full` bands, new `--aspect-photo` token), overriding the 80svh cap for those bands. Residences: title "Residences", burgundy title (light lower half of the render), powder nav links (`navTone`). Location main-street band focused on the bottom of the frame. |
 | 8 Dec | Residences title back to cream (sand). Page-hero titles (Residences, Amenity, Location, 404) now parallax with their background image instead of drifting the opposite way. |
+| 8 Dec | Full-bleed image bands now fill the screen (`min-h-svh`) at every size, replacing the 1440/1024 ratio + 80svh cap (tokens `--aspect-band`, `--band-max-height`, `band-cap` removed). Building renders (`full` bands) stay whole at 4:3. |
 | 20 Nov | Launch inputs (domain, Resend domain verification, GA4) deferred until design/build sign-off. Work continues on the `staging` preview. |
 
 ## Schedule (to hit Monday)

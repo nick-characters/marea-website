@@ -22,13 +22,13 @@ const { band } = Astro.props;
       </section>
     )
   ) : band.zoom ? (
-    <section aria-label={band.image.alt} data-zoom class="relative aspect-band band-cap w-full overflow-hidden bg-sand">
+    <section aria-label={band.image.alt} data-zoom class="relative min-h-svh w-full overflow-hidden bg-sand">
       <div data-zoom-frame class="absolute inset-0 overflow-hidden">
         <Image media={band.image} sizes="100vw" class="size-full" />
       </div>
     </section>
   ) : (
-    <section aria-label={band.image.alt} data-parallax class="relative aspect-band band-cap w-full overflow-hidden">
+    <section aria-label={band.image.alt} data-parallax class="relative min-h-svh w-full overflow-hidden">
       <div data-parallax-target class="absolute inset-0 scale-115">
         <Image media={band.image} sizes="100vw" class="size-full" />
       </div>

@@ -16,7 +16,7 @@ These apply everywhere and take priority over anything below.
 4. **Nothing feels quick or rushed.** Motion is slow and tidal, and anchor scrolling is eased over 2s.
 5. **Logos are always `object-contain`.** Never crop them.
 6. **Page transitions stay as signed off on 20 Nov.**
-7. **Full-bleed images are no taller than 80% of the viewport.**
+7. **Full-bleed images fill the screen** (at least 100svh once fully open). Exception: the front and rear building renders, which are shown whole at their own 4:3 ratio. (8 Dec; replaces the 20 Nov 80svh cap.)
 
 ## Colour
 
@@ -197,7 +197,6 @@ Above 1440 the content stays centred, and backgrounds and imagery stay full-blee
 
 | Token | Ratio | Use |
 |---|---|---|
-| `aspect-band` | 1440 / 1024 | Full-bleed image bands at every width, capped by `band-cap` (80svh) |
 | `aspect-photo` | 4 / 3 | Building renders shown whole (`full` bands): no height cap, no parallax overscan (client direction 8 Dec) |
 | `aspect-arch` | 358 / 652 | Home hero arch image |
 | `aspect-map` | 1440 / 788 | Illustrated location map |
@@ -218,7 +217,7 @@ Above 1440 the content stays centred, and backgrounds and imagery stay full-blee
   - two equal columns from `lg`, with the image side alternating (`imageSide`);
   - text column `px-20 py-15`, image column `py-20` with 40px on the outer edge;
   - below `lg` the image comes first.
-- **Image band:** `aspect-band` + `band-cap`, full-bleed. Bands with `zoom` pin and open from an inset frame on desktop; the rest parallax. Bands marked `full` (the building renders: Home and Amenity exterior, Amenity closing) show the whole 4:3 image instead: no cap, a mask reveal instead of parallax, and a zoom that pins centred when the band is taller than the screen.
+- **Image band:** full-bleed, `min-h-svh` (fills the screen at every size; the image covers it with `object-cover`). Bands with `zoom` pin and open from an inset frame on desktop; the rest parallax. Bands marked `full` (the building renders: Home and Amenity exterior, Amenity closing) show the whole 4:3 image instead: no cap, a mask reveal instead of parallax, and a zoom that pins centred when the band is taller than the screen.
 - **Statement band:** moss, `narrow` container, centred.
 - **Amenity icons:** burgundy, 6 columns on desktop, 3 on `sm`, 2 on mobile.
 - **Location:** full-width map, then the POI list on cream (3 columns on `lg`, 2 on `md`, 1 on mobile).
@@ -419,7 +418,7 @@ Components opt in with data attributes. Never write one-off tweens.
 | 20 Nov | Hover and press states one palette step either side | Brand rule |
 | 20 Nov | Running text capped at 400px, 150% line height (fine print included) | Brand rule |
 | 20 Nov | Footer phone number replaced by a Privacy Policy link | Client direction |
-| 20 Nov | Image bands capped at 80svh | Client direction |
+| 20 Nov | Image bands capped at 80svh (superseded 8 Dec: bands now fill the screen; building renders shown whole) | Client direction |
 | 20 Nov | Hero arch image first on mobile; no coded frame or rounding | Client direction; the frame is in the artwork |
 | 20 Nov | Anchor scrolling slowed to 2s | Brand rule (nothing rushed) |
 | 23 Nov | Team consultants section added (not in Figma) | Client content; built from the developer intro's pattern |

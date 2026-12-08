@@ -145,7 +145,6 @@
   --container-logo-sm: 8.0555rem; /* 128.9: nav logo */
 
   /* Aspect ratios from Figma frames */
-  --aspect-band: 1440 / 1024;
   --aspect-photo: 4 / 3; /* building renders shown whole */
   --aspect-arch: 358 / 652;
   --aspect-map: 1440 / 788;
@@ -164,9 +163,6 @@
   --duration-tide: 1800ms;
   --duration-page: 1200ms; /* page transition: signed off 20 Nov, keep */
   --duration-scroll: 2000ms; /* in-page anchor scrolling */
-
-  /* Image bands never exceed this height, so wide imagery keeps a sensible crop */
-  --band-max-height: 80svh;
 
   /* Layers */
   --z-nav: 40;
@@ -222,9 +218,6 @@
 /* ------------------------------------------------------------------
    System utilities
 ------------------------------------------------------------------ */
-@utility band-cap {
-  max-height: var(--band-max-height);
-}
 @utility pt-safe {
   padding-top: max(--spacing(10), env(safe-area-inset-top));
 }
