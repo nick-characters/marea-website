@@ -13,7 +13,9 @@ interface Props {
 }
 const { title, description = site.description, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | Marea Batemans Bay` : "Marea | Waterfront residences, Batemans Bay";
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// build.format "file" makes prerendered paths end in .html; canonicals use the clean served URL.
+const cleanPath = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
+const canonical = new URL(cleanPath, Astro.site);
 const ogImage = new URL("/og.jpg", Astro.site);
 ---
 <!doctype html>
@@ -30,6 +32,10 @@ const ogImage = new URL("/og.jpg", Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Marea Batemans Bay" />
+    <meta property="og:locale" content="en_AU" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -38,6 +44,30 @@ const ogImage = new URL("/og.jpg", Astro.site);
     <meta name="theme-color" content="#481f15" /><!-- token-ok: browser chrome colour must be a literal (burgundy-400) -->
     <link rel="preload" href={hattonUrl} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {
+      cleanPath === "/" && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ApartmentComplex",
+            name: "Marea Batemans Bay",
+            description: site.description,
+            url: site.url,
+            image: ogImage.href,
+            numberOfAccommodationUnits: 6,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "43 Beach Road",
+              addressLocality: "Batemans Bay",
+              addressRegion: "NSW",
+              addressCountry: "AU",
+            },
+          })}
+        />
+      )
+    }
     <script is:inline>
       // Motion pre-states apply only once JS is running; a safety timer reveals content if the bundle fails.
       (function () {
