@@ -52,6 +52,7 @@
 | 8 Dec | Team: front image moved above the columns; Insight copy now opens "Insight Development Group is…"; Sales Agent moved out of the CTA into a second row on the same three-column grid (agency + two agent cards; dark Property Collective logo added). Customise CTA is now one centred layout on every page (heading and intro centred); `withAgents` variant and the `brochure` layout prop removed (`cta` boolean instead). |
 | 8 Dec | Team: 2px divider added between the project team row and the sales agent row. |
 | 8 Dec | Partner logos link to their websites (new tab): Place Co, Place\\Studio, Insight, The Property Collective, on Team and in the footer. URLs in `site.partners`; `Logo` gains `href`. |
+| 10 Dec | Team: "PlaceCo" → "Place Co" in the developer paragraph. Client signed off the site. |
 | 20 Nov | Launch inputs (domain, Resend domain verification, GA4) deferred until design/build sign-off. Work continues on the `staging` preview. |
 
 ## Schedule (to hit Monday)

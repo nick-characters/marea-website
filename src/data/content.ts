@@ -349,7 +349,7 @@ export const team = {
       role: "Developer",
       logo: "placeco",
       body: [
-        "PlaceCo is a vertically-integrated development group shaping projects from concept to delivery.",
+        "Place Co is a vertically-integrated development group shaping projects from concept to delivery.",
         "Each development is shaped with a focus on quality, durability and long-term performance. Architectural integrity, environmental consideration and commercial discipline are balanced to deliver projects designed to endure and contribute lasting value over time.",
       ],
     },
