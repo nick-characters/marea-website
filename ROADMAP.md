@@ -54,6 +54,7 @@
 | 8 Dec | Partner logos link to their websites (new tab): Place Co, Place\\Studio, Insight, The Property Collective, on Team and in the footer. URLs in `site.partners`; `Logo` gains `href`. |
 | 10 Dec | Team: "PlaceCo" → "Place Co" in the developer paragraph. Client signed off the site. |
 | 10 Dec | Launch prep: canonical/og:url now use clean URLs (no `.html`); `public/og.jpg` added (front render, 1200×630); og image size, site name and locale tags; ApartmentComplex JSON-LD on Home. Lead recipients default updated to nick.gale@characters.agency (form still unused). Apex `mareabatemansbay.com.au` is the primary domain; www 301s to apex via a Cloudflare redirect rule. DNS moved to Cloudflare (zone created, records copied from Melbourne IT). |
+| 11 Dec | Customise CTA (`site.customise.href`) now points to the configurator's own domain, https://marea.placeco.com.au (was marea-tawny.vercel.app/p/marea). |
 | 20 Nov | Launch inputs (domain, Resend domain verification, GA4) deferred until design/build sign-off. Work continues on the `staging` preview. |
 
 ## Schedule (to hit Monday)
