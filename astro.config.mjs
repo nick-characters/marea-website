@@ -29,7 +29,7 @@ export default defineConfig({
         context: "server",
         access: "public",
         default:
-          "the.property.collective@mail.propertyshell.com,projects@thepropertycollective.com.au,nick.smith@characters.agency",
+          "the.property.collective@mail.propertyshell.com,projects@thepropertycollective.com.au,nick.gale@characters.agency",
       }),
       BROCHURE_URL: envField.string({
         context: "server",

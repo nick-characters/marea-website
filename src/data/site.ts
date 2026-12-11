@@ -6,7 +6,7 @@ export const site = {
     "Marea is a collection of six custom four-bedroom waterfront residences at 43 Beach Road, Batemans Bay NSW.",
   address: { line1: "43 Beach Rd,", line2: "Batemans Bay, NSW", short: "43 Beach Road, Batemans Bay NSW" },
   /** Primary call to action site-wide: the residence customiser app. */
-  customise: { label: "Customise your residence", href: "https://marea-tawny.vercel.app/p/marea" },
+  customise: { label: "Customise your residence", href: "https://marea.placeco.com.au" },
   heroMeta: [
     "43 Beach Road, Batemans Bay NSW",
     "Custom four-bedroom waterfront residences",
