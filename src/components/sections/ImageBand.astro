@@ -1,0 +1,37 @@
+---
+import type { Band } from "@/data/content";
+import Image from "@/components/primitives/Image.astro";
+
+interface Props {
+  band: Band;
+}
+const { band } = Astro.props;
+---
+{
+  band.full ? (
+    /* Whole image at its own ratio: no height cap and no parallax overscan, so nothing is cropped. */
+    band.zoom ? (
+      <section aria-label={band.image.alt} data-zoom class="relative aspect-photo w-full overflow-hidden bg-sand">
+        <div data-zoom-frame class="absolute inset-0 overflow-hidden">
+          <Image media={band.image} sizes="100vw" class="size-full" />
+        </div>
+      </section>
+    ) : (
+      <section aria-label={band.image.alt} class="relative w-full overflow-hidden">
+        <Image media={band.image} data-mask sizes="100vw" class="aspect-photo w-full" />
+      </section>
+    )
+  ) : band.zoom ? (
+    <section aria-label={band.image.alt} data-zoom class="relative min-h-svh w-full overflow-hidden bg-sand">
+      <div data-zoom-frame class="absolute inset-0 overflow-hidden">
+        <Image media={band.image} sizes="100vw" class="size-full" />
+      </div>
+    </section>
+  ) : (
+    <section aria-label={band.image.alt} data-parallax class="relative min-h-svh w-full overflow-hidden">
+      <div data-parallax-target class="absolute inset-0 scale-115">
+        <Image media={band.image} sizes="100vw" class="size-full" />
+      </div>
+    </section>
+  )
+}

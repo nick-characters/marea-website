@@ -1,0 +1,60 @@
+---
+import { site } from "@/data/site";
+import Link from "@/components/primitives/Link.astro";
+import Logo from "@/components/primitives/Logo.astro";
+import Icon from "@/components/primitives/Icon.astro";
+
+interface Props {
+  /** home: links right (Menu button below lg), no logo (wordmark sits in the hero).
+   *  default (subpages): wordmark left. The Menu pill is the single fixed MenuButton in MenuOverlay,
+   *  which sits on the right of this row and stays put while the page scrolls. */
+  layout?: "home" | "default";
+  /** light: powder text (on burgundy). dark: burgundy text (on sand or light imagery). */
+  tone?: "light" | "dark";
+  /** Wordmark colour, when it should differ from the links (defaults to tone). */
+  logoTone?: "light" | "dark";
+}
+const { layout = "default", tone = "dark", logoTone = tone } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<nav
+  aria-label="Primary"
+  data-nav={layout}
+  class:list={[
+    "relative flex w-full items-center justify-between gap-8",
+    // Subpages: row is the Menu pill's height (44px) so the wordmark centres on the fixed pill.
+    layout === "default" && "min-h-11",
+    tone === "light" ? "text-powder" : "text-brand",
+  ]}
+>
+  {
+    layout === "home" ? (
+      <>
+        <ul class="ml-auto hidden items-center gap-8 lg:flex">
+          {site.nav.map((item) => (
+            <li>
+              <Link href={item.href} variant="nav" current={path === item.href}>
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          data-menu-open
+          aria-expanded="false"
+          aria-controls="site-menu"
+          class="-mr-2 ml-auto flex items-center gap-3 p-2 text-label uppercase lg:hidden"
+        >
+          Menu <Icon name="menu" />
+        </button>
+      </>
+    ) : (
+      <>
+        <a href="/" class="block w-28 lg:w-logo-sm" aria-label="Marea home">
+          <Logo name="marea-wordmark" tone={logoTone} width={129} priority />
+        </a>
+      </>
+    )
+  }
+</nav>

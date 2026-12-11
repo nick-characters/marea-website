@@ -1,0 +1,23 @@
+---
+import Icon from "@/components/primitives/Icon.astro";
+
+/** The burgundy "Menu" pill. In the subpage nav (in flow) and as the floating button once the nav scrolls away. */
+interface Props {
+  class?: string;
+  [key: `data-${string}`]: unknown;
+}
+const { class: cls, ...rest } = Astro.props;
+---
+<button
+  type="button"
+  data-menu-open
+  aria-controls="site-menu"
+  aria-expanded="false"
+  class:list={[
+    "flex items-center gap-3 rounded-tl-leaf rounded-br-leaf bg-burgundy-400 px-6 py-4 text-label text-sand uppercase transition-colors duration-fast hover:bg-burgundy-300 active:bg-burgundy-500",
+    cls,
+  ]}
+  {...rest}
+>
+  Menu <Icon name="menu" />
+</button>

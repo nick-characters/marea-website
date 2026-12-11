@@ -1,0 +1,19 @@
+---
+/** The Customise call to action at the foot of every page: centred heading, intro and button. */
+import { brochureCopy } from "@/data/brochure";
+import { site } from "@/data/site";
+import Section from "@/components/primitives/Section.astro";
+import Container from "@/components/primitives/Container.astro";
+import Heading from "@/components/primitives/Heading.astro";
+import Text from "@/components/primitives/Text.astro";
+import Button from "@/components/primitives/Button.astro";
+---
+<Section theme="powder" id="customise" label="Customise your residence" class="py-split lg:py-20">
+  <Container width="narrow" innerClass="flex flex-col items-center gap-15 text-center">
+    <div class="flex flex-col items-center gap-10">
+      <Heading data-split>{brochureCopy.heading}</Heading>
+      <Text size="body-sm" class="text-ink-soft" data-reveal>{brochureCopy.intro}</Text>
+    </div>
+    <div data-reveal="0.1" class="w-full"><Button variant="submit" href={site.customise.href}>{site.customise.label}</Button></div>
+  </Container>
+</Section>

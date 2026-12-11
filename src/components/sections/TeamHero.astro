@@ -1,0 +1,75 @@
+---
+/**
+ * Team page: nav, the front of the property, then two rows on the same three-column grid:
+ * the project team (developer, architect, builder) and the sales agent (agency + agents).
+ */
+import { team } from "@/data/content";
+import { site, telHref } from "@/data/site";
+import Section from "@/components/primitives/Section.astro";
+import Container from "@/components/primitives/Container.astro";
+import Heading from "@/components/primitives/Heading.astro";
+import Image from "@/components/primitives/Image.astro";
+import Logo from "@/components/primitives/Logo.astro";
+import Text from "@/components/primitives/Text.astro";
+import Nav from "@/components/ui/Nav.astro";
+
+// Optical sizing: the marks have different proportions, so each gets its own height inside a shared
+// 44px row. They read as equal weight and the paragraphs below start on one line.
+const logoHeight = {
+  placeco: "h-8",
+  "place-studio": "h-7",
+  insight: "h-7",
+  "property-collective": "h-11",
+} as const;
+
+// Shared by both rows so they line up exactly.
+const row = "grid grid-cols-1 gap-15 lg:grid-cols-3 lg:gap-20";
+const column = "flex flex-col items-start gap-10";
+const logoRow = "flex h-11 w-full items-center";
+---
+<Section as="header" theme="sand" data-hero="page">
+  <Container class="pt-6 pb-split lg:py-10" innerClass="flex flex-col gap-15">
+    <div data-hero-fade><Nav /></div>
+    <h1 class="sr-only">The Marea project team</h1>
+    <Image media={team.image} priority data-mask sizes="(min-width: 1440px) 1280px, 100vw" class="aspect-photo w-full" />
+
+    <ul class={row} data-stagger>
+      {
+        team.members.map((m) => (
+          <li class={column}>
+            <Text as="h2" size="label">{m.role}</Text>
+            <div class={logoRow}>
+              <Logo name={m.logo} href={site.partners[m.logo]} fit="height" width={240} class:list={[logoHeight[m.logo], "w-full"]} />
+            </div>
+            <div class="flex flex-col gap-4 text-ink">
+              {m.body.map((p) => <Text>{p}</Text>)}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="rule bg-rule" aria-hidden="true"></div>
+
+    <ul class={row} data-stagger aria-label={team.agency.heading}>
+      <li class={column}>
+        <Text as="h2" size="label">{team.agency.heading}</Text>
+        <div class={logoRow}>
+          <Logo name="property-collective" href={site.partners["property-collective"]} tone="dark" fit="height" width={240} class:list={[logoHeight["property-collective"], "w-full"]} />
+        </div>
+        <Text class="text-ink">{team.agency.body}</Text>
+      </li>
+      {
+        site.agents.map((agent) => (
+          <li class="flex flex-col gap-5">
+            <Image media={agent.photo} sizes="240px" class="aspect-square w-full max-w-agent" />
+            <div class="flex flex-col gap-3 text-ink">
+              <Heading as="h3" size="strong">{agent.name}</Heading>
+              <a href={telHref(agent.phone)} class="w-fit text-body hover:underline">{agent.phone}</a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</Section>
