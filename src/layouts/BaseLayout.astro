@@ -1,7 +1,7 @@
 ---
 import "@/styles/global.css";
 import { ClientRouter } from "astro:transitions";
-import { PUBLIC_GA_ID, PUBLIC_META_PIXEL_ID } from "astro:env/client";
+import { PUBLIC_GA_ID, PUBLIC_GTM_ID, PUBLIC_META_PIXEL_ID } from "astro:env/client";
 import hattonUrl from "@/assets/fonts/PPHatton-Medium.woff2?url";
 import { site } from "@/data/site";
 import MenuOverlay from "@/components/ui/MenuOverlay.astro";
@@ -21,6 +21,20 @@ const ogImage = new URL("/og.jpg", Astro.site);
 <!doctype html>
 <html lang="en-AU">
   <head>
+    {
+      PUBLIC_GTM_ID && (
+        <>
+          {/* Google tag (GTM container), placed straight after <head> per Google's install instructions.
+              The only Google tag on the page: the GA4 block below is skipped while this is set. */}
+          <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${PUBLIC_GTM_ID}`} />
+          <script is:inline>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          </script>
+        </>
+      )
+    }
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
@@ -78,7 +92,7 @@ const ogImage = new URL("/og.jpg", Astro.site);
       })();
     </script>
     {
-      PUBLIC_GA_ID && (
+      PUBLIC_GA_ID && !PUBLIC_GTM_ID && (
         <>
           <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${PUBLIC_GA_ID}`} />
           <script is:inline define:vars={{ id: PUBLIC_GA_ID }}>

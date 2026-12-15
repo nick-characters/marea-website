@@ -39,6 +39,8 @@ export default defineConfig({
       TURNSTILE_SECRET_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: "client", access: "public", optional: true }),
       PUBLIC_GA_ID: envField.string({ context: "client", access: "public", optional: true }),
+      // Google tag (GTM container). When set, it is the only Google tag on the page (PUBLIC_GA_ID is ignored).
+      PUBLIC_GTM_ID: envField.string({ context: "client", access: "public", default: "GTM-K79CZGWQ" }),
       // Meta Pixel / dataset "Marea - EOI". Set to an empty string to switch the pixel off.
       PUBLIC_META_PIXEL_ID: envField.string({ context: "client", access: "public", default: "4758467494436329" }),
     },
