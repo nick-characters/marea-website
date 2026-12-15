@@ -57,6 +57,7 @@
 | 11 Dec | Customise CTA (`site.customise.href`) now points to the configurator's own domain, https://marea.placeco.com.au (was marea-tawny.vercel.app/p/marea). |
 | 15 Dec | Meta Pixel (dataset "Marea - EOI", 4758467494436329, `PUBLIC_META_PIXEL_ID`) added in BaseLayout: one install, PageView from the base code, then the pixel's own SPA tracking sends one per URL change on ClientRouter navigations (Meta drops manual repeat PageViews, so don't add one on `astro:page-load`); autoConfig off. `src/lib/attribution.ts` captures first-touch UTMs + fbclid (sessionStorage), appends them to every link to the customiser (`site.customise` host) without overwriting existing params, and fires custom event `PortalClick` {content_name, destination, cta_text}. No Lead on this site; the portal fires Lead on registration. No cookie banner (client decision); `hasConsent()` is the hook if one is added. |
 | 15 Dec | Customise CTA now links to `https://marea.placeco.com.au/p/marea`: the portal root 3xx-redirects there and drops the query string, which would strip the UTMs/fbclid. |
+| 15 Dec | Portal CTA label (`site.customise.label`) "Customise your residence" → "Enquire Now" site-wide (hero, menu, split CTAs, customise section). Internal "View …" buttons unchanged. PortalClick `cta_text` now reports "Enquire Now". |
 | 20 Nov | Launch inputs (domain, Resend domain verification, GA4) deferred until design/build sign-off. Work continues on the `staging` preview. |
 
 ## Schedule (to hit Monday)
