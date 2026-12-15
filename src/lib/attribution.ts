@@ -105,7 +105,45 @@ function onPortalClick(event: MouseEvent) {
   decorate(link); // belt and braces, in case the link was added after page load
   const ctaText =
     (link.textContent ?? "").replace(/\s+/g, " ").trim() || link.getAttribute("aria-label") || "";
+  const sameTabClick =
+    event.type === "click" &&
+    event.button === 0 &&
+    !event.defaultPrevented &&
+    !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) &&
+    (link.target === "" || link.target === "_self");
   trackMetaCustom("PortalClick", { content_name: "Marea", destination: "sales_portal", cta_text: ctaText });
+  // Meta sends small events as an image request, which leaving the page can cancel. For same-tab
+  // clicks, hold the navigation until the request completes (capped at MAX_WAIT_MS).
+  if (sameTabClick && window.fbq) {
+    event.preventDefault();
+    navigateAfterEvent(link.href, "PortalClick");
+  }
+}
+
+const MAX_WAIT_MS = 400;
+function navigateAfterEvent(href: string, eventName: string) {
+  let done = false;
+  let observer: PerformanceObserver | null = null;
+  const go = () => {
+    if (done) return;
+    done = true;
+    observer?.disconnect();
+    location.href = href;
+  };
+  try {
+    observer = new PerformanceObserver((list) => {
+      if (
+        list
+          .getEntries()
+          .some((e) => e.name.includes("facebook.com/tr") && e.name.includes(`ev=${eventName}`))
+      )
+        go();
+    });
+    observer.observe({ type: "resource" });
+  } catch {
+    /* no PerformanceObserver: the timeout still navigates */
+  }
+  setTimeout(go, MAX_WAIT_MS);
 }
 
 let listening = false;
