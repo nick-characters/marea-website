@@ -10,7 +10,7 @@
  * No personal information is ever added to URLs or events.
  */
 import { site } from "@/data/site";
-import { trackMetaCustom } from "@/lib/analytics";
+import { trackGaEvent, trackMetaCustom } from "@/lib/analytics";
 
 export const ATTRIBUTION_KEYS = [
   "utm_source",
@@ -112,6 +112,15 @@ function onPortalClick(event: MouseEvent) {
     !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) &&
     (link.target === "" || link.target === "_self");
   trackMetaCustom("PortalClick", { content_name: "Marea", destination: "sales_portal", cta_text: ctaText });
+  // GA4's automatic outbound-click tracking misses these links (we hold the navigation), so send our own.
+  // link_url drops the query string: GA4 caps parameter values at 100 characters.
+  const portal = portalUrl(link);
+  trackGaEvent("portal_click", {
+    destination: "sales_portal",
+    cta_text: ctaText,
+    link_url: portal ? `${portal.origin}${portal.pathname}` : "",
+    transport_type: "beacon",
+  });
   // Meta sends small events as an image request, which leaving the page can cancel. For same-tab
   // clicks, hold the navigation until the request completes (capped at MAX_WAIT_MS).
   if (sameTabClick && window.fbq) {

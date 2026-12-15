@@ -19,3 +19,8 @@ export function trackLead(params: Record<string, string>) {
 export function trackMetaCustom(name: string, params: Record<string, string>) {
   window.fbq?.("trackCustom", name, params);
 }
+
+/** GA4 event via the Google tag (gtag). Never pass personal information. */
+export function trackGaEvent(name: string, params: Record<string, string>) {
+  window.gtag?.("event", name, params);
+}
