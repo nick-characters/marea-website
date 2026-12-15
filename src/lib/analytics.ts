@@ -2,6 +2,7 @@ declare global {
   interface Window {
     dataLayer: unknown[];
     gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -12,4 +13,9 @@ export function trackPageView() {
 
 export function trackLead(params: Record<string, string>) {
   window.gtag?.("event", "generate_lead", { ...params, form_name: "brochure" });
+}
+
+/** Meta custom event. Never pass personal information. Lead is fired by the portal, not here. */
+export function trackMetaCustom(name: string, params: Record<string, string>) {
+  window.fbq?.("trackCustom", name, params);
 }

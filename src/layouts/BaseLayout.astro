@@ -1,7 +1,7 @@
 ---
 import "@/styles/global.css";
 import { ClientRouter } from "astro:transitions";
-import { PUBLIC_GA_ID } from "astro:env/client";
+import { PUBLIC_GA_ID, PUBLIC_META_PIXEL_ID } from "astro:env/client";
 import hattonUrl from "@/assets/fonts/PPHatton-Medium.woff2?url";
 import { site } from "@/data/site";
 import MenuOverlay from "@/components/ui/MenuOverlay.astro";
@@ -90,6 +90,26 @@ const ogImage = new URL("/og.jpg", Astro.site);
         </>
       )
     }
+    {
+      PUBLIC_META_PIXEL_ID && (
+        <script is:inline define:vars={{ pixelId: PUBLIC_META_PIXEL_ID }}>
+          // Meta Pixel base code (dataset "Marea - EOI"). Loads once; ClientRouter keeps it across navigations.
+          // PageView: the pixel sends one per document, and its own SPA tracking (history pushState/popstate)
+          // sends exactly one more each time the URL changes, so ClientRouter navigations count once each.
+          // Don't call PageView manually on astro:page-load: the pixel drops repeats, and turning its SPA
+          // tracking off (fbq.disablePushState) would stop navigations being counted at all.
+          !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+          n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+          document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          // autoConfig off: no automatic button-click events, so this site only sends PageView and PortalClick.
+          window.fbq("set", "autoConfig", false, pixelId);
+          window.fbq("init", pixelId);
+          window.fbq("track", "PageView");
+        </script>
+      )
+    }
     <ClientRouter fallback="swap" />
   </head>
   <body class="bg-sand text-brand">
@@ -103,8 +123,12 @@ const ogImage = new URL("/og.jpg", Astro.site);
     <script>
       import { destroyMotion, initMotion } from "@/lib/motion";
       import { trackPageView } from "@/lib/analytics";
+      import { captureAttribution, decoratePortalLinks, listenForPortalClicks } from "@/lib/attribution";
       let first = true;
+      listenForPortalClicks();
       document.addEventListener("astro:page-load", () => {
+        captureAttribution();
+        decoratePortalLinks();
         initMotion();
         (window as unknown as { __mareaMotion: boolean }).__mareaMotion = true;
         if (!first) trackPageView();
