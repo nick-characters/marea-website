@@ -59,6 +59,7 @@
 | 15 Dec | Customise CTA now links to `https://marea.placeco.com.au/p/marea`: the portal root 3xx-redirects there and drops the query string, which would strip the UTMs/fbclid. |
 | 15 Dec | Portal CTA label (`site.customise.label`) "Customise your residence" → "Enquire Now" site-wide (hero, menu, split CTAs, customise section). Internal "View …" buttons unchanged. PortalClick `cta_text` now reports "Enquire Now". |
 | 15 Dec | Google tag (GTM container `GTM-K79CZGWQ`, `PUBLIC_GTM_ID`) added straight after `<head>` in BaseLayout, as supplied. It is the only Google tag: the direct GA4 block is skipped while it is set. ClientRouter navigations don't reload the page, so GA4 page views in GTM need a History Change trigger. Meta Pixel stays hardcoded; don't add it in GTM too. |
+| 16 Dec | GA4 event `portal_click` {destination, cta_text, link_url (no query)} fires with Meta PortalClick on every portal click-through. GA4 enhanced-measurement outbound clicks don't catch these links because the navigation is held for Meta. |
 | 20 Nov | Launch inputs (domain, Resend domain verification, GA4) deferred until design/build sign-off. Work continues on the `staging` preview. |
 
 ## Schedule (to hit Monday)
