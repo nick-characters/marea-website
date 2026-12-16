@@ -47,7 +47,7 @@ import MenuButton from "@/components/ui/MenuButton.astro";
       }
     </ul>
     <div class="menu-item flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" style="--i: 5">
-      <Button href={site.customise.href} data-menu-link class="w-fit">{site.customise.label}</Button>
+      <Button href={site.customise.href} data-menu-link data-cta-location="menu" class="w-fit">{site.customise.label}</Button>
       <Text size="label" class="text-neutral-300">{site.address.short}</Text>
     </div>
   </div>

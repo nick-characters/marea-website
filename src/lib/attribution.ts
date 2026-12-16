@@ -111,13 +111,21 @@ function onPortalClick(event: MouseEvent) {
     !event.defaultPrevented &&
     !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) &&
     (link.target === "" || link.target === "_self");
-  trackMetaCustom("PortalClick", { content_name: "Marea", destination: "sales_portal", cta_text: ctaText });
+  // Which button: every portal CTA shares one label, so each carries data-cta-location (hero, menu, ...).
+  const ctaLocation = link.closest<HTMLElement>("[data-cta-location]")?.dataset.ctaLocation ?? "other";
+  trackMetaCustom("PortalClick", {
+    content_name: "Marea",
+    destination: "sales_portal",
+    cta_text: ctaText,
+    cta_location: ctaLocation,
+  });
   // GA4's automatic outbound-click tracking misses these links (we hold the navigation), so send our own.
   // link_url drops the query string: GA4 caps parameter values at 100 characters.
   const portal = portalUrl(link);
   trackGaEvent("portal_click", {
     destination: "sales_portal",
     cta_text: ctaText,
+    cta_location: ctaLocation,
     link_url: portal ? `${portal.origin}${portal.pathname}` : "",
     transport_type: "beacon",
   });

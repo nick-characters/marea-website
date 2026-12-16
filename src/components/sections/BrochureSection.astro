@@ -14,6 +14,6 @@ import Button from "@/components/primitives/Button.astro";
       <Heading data-split>{brochureCopy.heading}</Heading>
       <Text size="body-sm" class="text-ink-soft" data-reveal>{brochureCopy.intro}</Text>
     </div>
-    <div data-reveal="0.1" class="w-full"><Button variant="submit" href={site.customise.href}>{site.customise.label}</Button></div>
+    <div data-reveal="0.1" class="w-full"><Button variant="submit" href={site.customise.href} data-cta-location="customise section">{site.customise.label}</Button></div>
   </Container>
 </Section>
