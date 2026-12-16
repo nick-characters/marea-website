@@ -35,7 +35,7 @@ const imageRight = split.imageSide === "right";
       <div class="flex max-w-measure flex-col gap-4" data-reveal>
         {split.body.map((p) => <Text>{p}</Text>)}
       </div>
-      <div data-reveal="0.1"><Button href={split.cta.href}>{split.cta.label}</Button></div>
+      <div data-reveal="0.1"><Button href={split.cta.href} data-cta-location={`section: ${lines.join(" ")}`}>{split.cta.label}</Button></div>
     </div>
   </div>
 </Section>
